@@ -1,13 +1,13 @@
 [project]
 name = "commentcensor"
-version = "0.3.5"
+version = "0.3.6"
 description = "Every comment is an error until you write down why it cannot be avoided"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
     "tree-sitter>=0.23",
-    "tree-sitter-language-pack>=0.7",
+    "tree-sitter-language-pack>=0.7,<1.27",
     "pyyaml>=6.0",
 ]
 

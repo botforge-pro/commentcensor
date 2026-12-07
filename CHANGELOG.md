@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.6 — 2026-12-07
+
+### Fixed
+
+- Install `tree-sitter-language-pack` below 1.27. Its 2.0.0 no longer has `get_parser`, so a
+  fresh install stopped at import and every CI that installs commentcensor failed before it read a
+  file. From 1.27 a Python docstring no longer reached the scanner, so a docstring passed
+  undeclared. 1.25.2 is the newest release the tests pass on.
+
 ## 0.3.5 — 2026-10-12
 
 ### Fixed
