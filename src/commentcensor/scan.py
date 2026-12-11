@@ -3,8 +3,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from tree_sitter import Node
-from tree_sitter_language_pack import get_parser
+from tree_sitter import Node, Parser
+from tree_sitter_language_pack import get_language
 
 from .languages import (
     Language,
@@ -77,7 +77,7 @@ def comments_in(path: Path) -> list[Comment]:
         source = path.read_bytes()
     except OSError as failure:
         raise Unopenable(f"{path}: {failure.strerror or failure}") from failure
-    tree = get_parser(language.grammar).parse(source)
+    tree = Parser(get_language(language.grammar)).parse(source)
     found = [
         comment_at(path, node, documents)
         for node, documents in speaking_nodes(tree.root_node, language, path.stem)
