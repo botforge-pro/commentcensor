@@ -16,7 +16,7 @@ from .languages import (
 )
 
 DOCSTRING_HOLDERS = ("module", "function_definition", "class_definition")
-STRING_TYPES = ("string", "concatenated_string")
+STRING_TYPES = ("string", "concatenated_string", "docstring")
 GO_DECLARATIONS = (
     "package_clause",
     "function_declaration",
