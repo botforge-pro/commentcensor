@@ -26,6 +26,7 @@ packages = ["src/commentcensor"]
 force-include = { "MANIFESTO.md" = "commentcensor/MANIFESTO.md" }
 
 [project.optional-dependencies]
+pages = ["Markdown>=3.7,<4"]
 dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.6"]
 
 [tool.ruff]

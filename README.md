@@ -5,7 +5,7 @@
 Every comment in your code is an error until you write down why it cannot
 be avoided.
 
-[Read the manifesto.](MANIFESTO.md)
+[Read the manifesto.](https://botforge-pro.github.io/commentcensor/)
 
 ```
 $ commentcensor src/

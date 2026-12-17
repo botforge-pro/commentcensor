@@ -59,10 +59,11 @@ def report(findings: Findings) -> None:
         print(f"{counted(len(findings.undeclared), 'comment')} not declared in .commentcensor.yaml")
     if findings.stale:
         print(f"{counted(len(findings.stale), 'declaration')} matching nothing")
-    print(f"\n{manifesto()}")
+    print(f"\n{manifesto()}\n")
+    print("Read the full manifesto online at https://botforge-pro.github.io/commentcensor/")
     if findings.undeclared:
         print(
-            "Declare a comment that remains:\n\n"
+            "\nDeclare a comment that remains:\n\n"
             "  allow:\n"
             "    - file: path/to/file\n"
             '      text: "the comment, exactly as printed above"\n'

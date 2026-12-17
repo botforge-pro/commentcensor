@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from commentcensor.cli import CLEAN, FOUND, UNUSABLE, main
 
 SPOKEN = "// the provider answers out of order\nvar x = 1\n"
@@ -20,12 +22,17 @@ def configured(tmp_path, yaml):
     return tmp_path
 
 
-def test_a_file_with_no_comment_passes(tmp_path):
+def test_a_file_with_no_comment_passes(tmp_path, capsys):
     assert main([str(a_wiki(tmp_path, "var x = 1\n"))]) == CLEAN
+    assert capsys.readouterr().out == ""
 
 
-def test_an_undeclared_comment_fails(tmp_path):
+def test_an_undeclared_comment_fails(tmp_path, capsys):
     assert main([str(a_wiki(tmp_path))]) == FOUND
+    report = capsys.readouterr().out
+    source = Path(__file__).parents[1] / "MANIFESTO.md"
+    assert source.read_text(encoding="utf-8").strip() in report
+    assert report.count("https://botforge-pro.github.io/commentcensor/") == 1
 
 
 def test_a_declared_comment_passes(tmp_path):

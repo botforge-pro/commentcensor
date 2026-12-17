@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Reports now link to the [manifesto](https://botforge-pro.github.io/commentcensor/).
+  The full text still appears in the terminal for offline reading.
+
 ## 0.3.6 — 2026-12-07
 
 ### Fixed
