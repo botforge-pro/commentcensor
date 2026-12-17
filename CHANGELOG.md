@@ -1,11 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.7] - 2026-12-17
 
 ### Added
 
 - Reports now link to the [manifesto](https://botforge-pro.github.io/commentcensor/).
   The full text still appears in the terminal for offline reading.
+
+### Changed
+
+- commentcensor now accepts `tree-sitter-language-pack>=0.7,<2.3` and detects
+  Python docstrings with the newer grammars. If you pinned the dependency
+  below 1.27 for commentcensor, you can remove that pin after upgrading.
 
 ## 0.3.6 — 2026-12-07
 
@@ -139,6 +145,7 @@ python -m pip install git+https://github.com/botforge-pro/commentcensor.git
 - The reasoning behind all of it is `MANIFESTO.md`, installed with the
   package and printed after the findings of a failing run.
 
+[0.3.7]: https://github.com/botforge-pro/commentcensor/releases/tag/v0.3.7
 [0.3.1]: https://github.com/botforge-pro/commentcensor/releases/tag/v0.3.1
 [0.3.0]: https://github.com/botforge-pro/commentcensor/releases/tag/v0.3.0
 [0.2.0]: https://github.com/botforge-pro/commentcensor/releases/tag/v0.2.0
