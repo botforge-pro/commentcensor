@@ -10,7 +10,7 @@
 body {
   margin: auto;
   padding: 0 6vw;
-  max-width: 66rem;
+  max-width: 51rem;
   color: var(--ink);
   background: var(--paper);
   font: clamp(1.125rem, 1rem + .4vw, 1.35rem)/1.52 Georgia, serif;
@@ -44,7 +44,7 @@ h1, h2, h3 {
 
 h1 {
   margin: .72em 0 .5em;
-  font-size: clamp(2.1rem, 7vw, 4.8rem);
+  font-size: clamp(2.1rem, 7vw, 4.5rem);
   line-height: 1;
 }
 
@@ -76,23 +76,25 @@ h2 {
 }
 
 h3 {
-  margin: 2.5rem 0 1.25rem;
+  margin: 2.5rem 0 0;
   border-top: 1px solid var(--rule);
   padding-top: 1.75rem;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
 }
 
-h3::before {
+h3 + p { margin-top: .6em; }
+
+h3::after {
   display: inline-block;
-  margin-right: .3em;
+  margin-left: .3em;
   color: var(--proof);
   transform: rotate(-10deg);
   font: italic 1em Georgia, serif;
 }
 
-#replace-it::before { content: "⇄" / ""; }
-#delete-it::before { content: "×" / ""; }
-#keep-it::before { content: "✓" / ""; }
+#replace-it::after { content: "⇄" / ""; }
+#delete-it::after { content: "×" / ""; }
+#keep-it::after { content: "✓" / ""; }
 
 p, ul, pre { margin: 1em 0; }
 ul { padding-left: 1.1em; }
@@ -104,17 +106,4 @@ pre {
   color: var(--paper);
   padding: .85em .65em;
   white-space: pre-wrap;
-}
-
-@media (min-width: 58rem) {
-  main { display: grid; grid-template-columns: 30% 68%; gap: 0 2%; }
-  main > * { grid-column: 2; }
-  main > :is(p, ul, pre):not(h1 + p) { margin-bottom: 0; }
-  h1, h1 + p, h2 { grid-column: 1 / -1; }
-  h3 { grid-column: 1; margin-bottom: 0; }
-  h3 + p {
-    margin-top: 2.5rem;
-    padding-top: 2.15rem;
-    border-top: 1px solid var(--rule);
-  }
 }
